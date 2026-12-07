@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090711;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:65px;padding:0 18px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #292238;
+ background:#100d1b;
+}
+.logo{font-size:23px;font-weight:bold;color:#c084fc}
+.logo span{color:white}
+button{cursor:pointer}
+.menu{
+ background:#211a31;color:white;border:0;
+ padding:10px 13px;border-radius:10px;
+}
+main{max-width:750px;margin:auto;padding:20px}
+.welcome{text-align:center;margin:65px 0 35px}
+.star{font-size:48px;color:#c084fc}
+h1{font-size:32px;margin:12px 0}
+.sub{color:#a69ab9;font-size:14px}
+.tools{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin:25px 0;
+}
+.tool{
+ background:#171224;border:1px solid #302440;
+ padding:17px;border-radius:14px;
+ color:white;text-align:left;
+}
+.tool b{display:block;margin-bottom:6px}
+.tool small{color:#a69ab9}
+.chatbox{
+ background:#171224;border:1px solid #49345e;
+ border-radius:17px;padding:12px;
+ position:sticky;bottom:10px;
+}
+textarea{
+ width:100%;background:transparent;
+ color:white;border:0;outline:none;
+ resize:none;font-size:16px;padding:8px;
+ min-height:55px;
+}
+.actions{display:flex;align-items:center;justify-content:space-between}
+.actions button{
+ background:#292039;color:white;
+ border:0;border-radius:10px;padding:11px;
+}
+#send{background:#9333ea;font-weight:bold}
+#messages{padding-bottom:25px}
+.msg{
+ padding:13px 15px;border-radius:14px;
+ margin:12px 0;line-height:1.5;
+ white-space:pre-wrap;
+}
+.user{background:#302044;margin-left:35px}
+.bot{background:#171224;margin-right:35px}
+footer{text-align:center;color:#81778e;font-size:12px;padding:22px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ NOVA <span>AI</span></div>
+ <button class="menu" onclick="newChat()">＋ New Chat</button>
+</header>
+
+<main>
+ <section class="welcome" id="welcome">
+  <div class="star">✦</div>
+  <h1>Welcome to NOVA AI</h1>
+  <p class="sub">Your Personal AI Assistant</p>
+ </section>
+
+ <div id="messages"></div>
+
+ <section class="tools">
+  <button class="tool" onclick="promptText('Help me with coding')">
+   <b>⌘ Coding Help</b><small>Learn and create code</small>
+  </button>
+  <button class="tool" onclick="promptText('Help me with my studies')">
+   <b>📚 Study Help</b><small>Learn anything easily</small>
+  </button>
+  <button class="tool" onclick="promptText('Translate this into Hindi')">
+   <b>🌐 Translation</b><small>Translate any language</small>
+  </button>
+  <button class="tool" onclick="imageInfo()">
+   <b>🎨 Image Creation</b><small>Daily limit: 5 images</small>
+  </button>
+ </section>
+
+ <section class="chatbox">
+  <textarea id="input" placeholder="Ask NOVA anything..."></textarea>
+  <div class="actions">
+   <button onclick="imageInfo()">＋ Image · 0/5</button>
+   <button id="send" onclick="sendMessage()">➤ Send</button>
+  </div>
+ </section>
+</main>
+<footer>✦ NOVA AI · Your Personal AI Assistant</footer>
+
+<script>
+function promptText(text){
+ document.getElementById('input').value=text;
+ document.getElementById('input').focus();
+}
+function addMessage(text,type){
+ const box=document.getElementById('messages');
+ const div=document.createElement('div');
+ div.className='msg '+type;
+ div.textContent=text;
+ box.appendChild(div);
+}
+function sendMessage(){
+ const input=document.getElementById('input');
+ const text=input.value.trim();
+ if(!text)return;
+ document.getElementById('welcome').style.display='none';
+ addMessage(text,'user');
+ addMessage('NOVA AI ka interface ready hai! AI connection hum next step mein activate karenge.','bot');
+ input.value='';
+}
+function newChat(){
+ document.getElementById('messages').innerHTML='';
+ document.getElementById('welcome').style.display='block';
+}
+function imageInfo(){
+ alert('Image generation connection next step mein add hoga. Daily limit: 5.');
+}
+</script>
+</body>
+</html>
